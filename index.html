@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Tendências para a matrícula 2027: o que as famílias pesquisam, comentam e valorizam ao escolher uma escola, com dados de fontes públicas.">
+<title>Radar Matrícula 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Plano: papel quadriculado de caderno, tinta azul-marinho, lápis amarelo e lápis vermelho de professor.
+   Layout: página única com abas âncora fixas no topo, capítulos numerados, dados em cartões com sombra dura. */
+:root{
+  --paper:#F6F9FF;
+  --sky:#E6EEFF;
+  --ink:#12233F;
+  --ink-2:#44546F;
+  --pencil:#FFD23F;
+  --red:#D7263D;
+  --green:#0F6B4F;
+  --line:#C9D6EE;
+  --white:#FFFFFF;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:var(--ink);text-underline-offset:3px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.prose{max-width:66ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* navegação */
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,249,255,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+.nav-in{max-width:1120px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:20px}
+.brand{font-family:var(--display);font-weight:800;font-size:17px;white-space:nowrap;display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand i{display:inline-block;width:14px;height:14px;background:var(--pencil);border:2px solid var(--ink);border-radius:4px;transform:rotate(12deg)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0;margin-left:auto}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{white-space:nowrap;text-decoration:none;font-weight:700;font-size:14.5px;padding:7px 13px;border-radius:999px;border:2px solid transparent}
+.tabs a:hover{border-color:var(--ink);color:var(--ink)}
+.tabs a.on{background:var(--pencil);border-color:var(--ink)}
+.progress{position:absolute;left:0;bottom:-2px;height:4px;width:0;background:var(--red)}
+@media (max-width:760px){.brand span{display:none}}
+
+/* hero */
+.hero{position:relative;padding:72px 0 64px;background-color:var(--paper);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:28px 28px;border-bottom:2px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}
+.eyebrow{font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:800;margin:14px 0 20px}
+.mark{background:linear-gradient(transparent 56%,var(--pencil) 56% 92%,transparent 92%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero .sub{font-size:20px;color:var(--ink-2);max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
+.chip{font-weight:700;font-size:14px;padding:6px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--white)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;font-family:var(--display);font-weight:700;font-size:17px;padding:13px 24px;border:2px solid var(--ink);border-radius:14px;background:var(--pencil);color:var(--ink);text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink);color:var(--ink)}
+.btn.alt{background:var(--white)}
+.chat{position:relative;min-height:340px}
+.bub{position:absolute;max-width:270px;padding:14px 18px;border:2px solid var(--ink);border-radius:20px;font-weight:700;font-size:16px;line-height:1.35;box-shadow:4px 4px 0 var(--ink)}
+.bub small{display:block;font-weight:600;font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.b1{top:0;left:0;background:var(--white);transform:rotate(-2deg);border-bottom-left-radius:4px}
+.b2{top:104px;right:0;background:var(--pencil);transform:rotate(1.6deg);border-bottom-right-radius:4px}
+.b3{top:206px;left:18px;background:var(--white);transform:rotate(-1deg);border-bottom-left-radius:4px}
+.b4{top:286px;right:12px;background:var(--sky);transform:rotate(2deg);border-bottom-right-radius:4px}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.chat{min-height:0;display:grid;gap:14px}.bub{position:static;max-width:none;transform:none}}
+
+.heronums{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.num{background:var(--white);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:18px 22px}
+.num b{display:block;font-family:var(--display);font-size:clamp(36px,5vw,52px);line-height:1;font-weight:800}
+.num span{display:block;font-size:15px;color:var(--ink-2);margin-top:8px;line-height:1.45}
+@media (max-width:760px){.heronums{grid-template-columns:1fr}}
+
+/* resumo */
+.sum{background:var(--ink);color:var(--paper);padding:40px 0}
+.sum h2{font-size:26px;margin-bottom:18px;color:var(--pencil)}
+.sum ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+.sum li{counter-increment:s}
+.sum a{display:block;height:100%;color:var(--paper);text-decoration:none;font-size:15.5px;line-height:1.45;padding:14px 16px;border:2px solid #3B5078;border-radius:14px}
+.sum a::before{content:counter(s);display:block;font-family:var(--display);font-weight:800;font-size:28px;color:var(--pencil);line-height:1;margin-bottom:8px}
+.sum a:hover{border-color:var(--pencil);color:var(--paper)}
+@media (max-width:1000px){.sum ol{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.sum ol{grid-template-columns:1fr}}
+
+/* seções */
+section[id]{scroll-margin-top:64px}
+.sec{padding:96px 0}
+.sec.sky{background:var(--sky);border-block:2px solid var(--ink)}
+.sec.dark{background:var(--ink);color:var(--paper)}
+.sec.dark a{color:var(--paper)}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:start;margin-bottom:44px}
+.chap{grid-row:span 3;width:64px;height:64px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:16px;background:var(--pencil);font-family:var(--display);font-weight:800;font-size:28px;color:var(--ink);transform:rotate(-4deg);box-shadow:3px 3px 0 var(--ink)}
+.sec-head h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+.sec-head .lede{font-size:19.5px;color:var(--ink-2);max-width:62ch;margin-top:8px}
+.dark .sec-head .lede{color:#C5D2EC}
+.dark .chap{border-color:var(--paper);box-shadow:3px 3px 0 var(--paper)}
+@media (max-width:640px){.sec-head{grid-template-columns:1fr}.chap{grid-row:auto;width:54px;height:54px;font-size:24px}.sec{padding:72px 0}}
+
+.card{background:var(--white);border:2px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:24px;color:var(--ink)}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{font-size:16.5px;color:var(--ink-2);line-height:1.55}
+.src{display:block;margin-top:12px;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.src a{color:var(--ink-2)}
+.grid{display:grid;gap:22px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){.g3{grid-template-columns:repeat(2,1fr)}.g4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+.tag{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:6px;border:2px solid var(--ink);background:var(--sky);margin-bottom:10px}
+.tag.leitura{background:var(--pencil)}
+.take{background:var(--pencil);border:2px solid var(--ink);border-radius:18px;padding:22px 26px;margin-top:40px;box-shadow:5px 5px 0 var(--ink);color:var(--ink)}
+.take p{font-size:18px;line-height:1.55;color:var(--ink);max-width:70ch}
+.take .tag{background:var(--white)}
+
+/* história */
+.note{font-size:15px;color:var(--ink-2);border:2px dashed var(--ink-2);border-radius:12px;padding:10px 16px;max-width:66ch;margin-bottom:36px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.step{display:grid;grid-template-columns:104px 1fr;gap:20px;align-items:start}
+.time{font-family:var(--display);font-weight:800;font-size:22px;background:var(--ink);color:var(--pencil);border-radius:12px;padding:8px 0;text-align:center;box-shadow:3px 3px 0 var(--red)}
+.step-body{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.step-body>p{font-size:19px;font-weight:700;line-height:1.45;align-self:center}
+.fact{background:var(--white);border:2px solid var(--ink);border-radius:14px;padding:14px 18px;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.fact b{color:var(--ink)}
+@media (max-width:860px){.step{grid-template-columns:1fr;gap:10px}.time{width:104px}.step-body{grid-template-columns:1fr}}
+
+/* cenário */
+.stat b{display:block;font-family:var(--display);font-size:46px;font-weight:800;line-height:1;margin-bottom:8px}
+.stat p{font-size:16px}
+.scale{position:relative;height:168px;margin:12px 0 0}
+.track{position:absolute;top:84px;left:0;right:0;height:14px;background:var(--paper);border:2px solid var(--ink);border-radius:8px}
+.band{position:absolute;top:84px;height:14px;background:var(--red);border:2px solid var(--ink);border-radius:8px}
+.mk{position:absolute;top:64px;width:4px;height:54px;background:var(--ink);transform:translateX(-2px);border-radius:2px}
+.lbl{position:absolute;transform:translateX(-50%);text-align:center;font-size:14.5px;line-height:1.3;font-weight:700;width:150px}
+.lbl b{display:block;font-family:var(--display);font-size:26px;line-height:1.1}
+.l-ipca{top:0}
+.l-band{top:112px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-2);margin-top:-10px}
+.minibars{display:grid;gap:12px;margin-top:6px}
+.mb{display:grid;grid-template-columns:96px 1fr 64px;gap:12px;align-items:center;font-size:15px;font-weight:700}
+.bar{height:22px;background:var(--paper);border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w);background:var(--ink)}
+.bar i.hl{background:var(--red)}
+.mb output{font-family:var(--display);font-weight:800;font-size:18px;text-align:right}
+.reasons{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.reasons span{font-size:14px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--paper);border:2px solid var(--ink)}
+
+/* buscas */
+.banner{display:flex;gap:14px;align-items:flex-start;background:var(--white);border:2px dashed var(--ink);border-radius:14px;padding:14px 18px;margin-bottom:30px;font-size:16px;color:var(--ink-2);max-width:78ch}
+.banner svg{flex:none;margin-top:3px}
+.q{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.25;color:var(--ink);margin:0 0 12px}
+.why{font-size:15.5px}
+.why b{color:var(--ink)}
+.n{font-family:var(--display);font-weight:800;font-size:15px;color:var(--red);letter-spacing:.06em}
+
+/* conversas */
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:r}
+.rank li{counter-increment:r;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);font-size:16px;line-height:1.45}
+.rank li::before{content:counter(r);font-family:var(--display);font-weight:800;font-size:22px;width:38px;height:38px;display:grid;place-items:center;background:var(--pencil);border:2px solid var(--ink);border-radius:10px}
+.rank li:first-child{background:var(--white)}
+.rank b{color:var(--ink)}
+.kv{display:grid;gap:14px}
+.kv div{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+.kv strong{font-family:var(--display);font-weight:800;font-size:34px;line-height:1}
+.kv span{font-size:15.5px;line-height:1.45;color:var(--ink-2)}
+.kv hr{border:0;border-top:2px dashed var(--line);margin:0}
+
+/* critérios */
+.crit{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.crit li{display:grid;grid-template-columns:minmax(150px,230px) 1fr 66px;gap:14px;align-items:center;font-weight:700;font-size:16.5px}
+.crit .bar{height:26px}
+.crit output{font-family:var(--display);font-weight:800;font-size:19px;text-align:right}
+.crit li.top .bar i{background:var(--red)}
+@media (max-width:640px){.crit li{grid-template-columns:1fr 58px;gap:4px 10px}.crit li span{grid-column:1/-1}}
+.tablewrap{overflow-x:auto;border:2px solid var(--ink);border-radius:16px;background:var(--white);box-shadow:5px 5px 0 var(--ink)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:16px;line-height:1.45}
+th,td{text-align:left;padding:13px 16px;vertical-align:top;border-bottom:2px solid var(--line)}
+th{font-family:var(--display);font-weight:700;background:var(--ink);color:var(--paper);font-size:15px;letter-spacing:.02em}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:800;white-space:nowrap}
+
+/* buzz */
+.dark .card{background:#1B3157;border-color:var(--pencil);box-shadow:5px 5px 0 var(--pencil);color:var(--paper)}
+.dark .card p{color:#C5D2EC}
+.dark .card h3{color:var(--paper)}
+.ic{width:46px;height:46px;border-radius:12px;background:var(--pencil);border:2px solid var(--paper);display:grid;place-items:center;margin-bottom:14px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:56px 0 0;border:2px solid var(--pencil);border-radius:18px;overflow:hidden}
+.flow div{padding:22px 24px;border-right:2px solid var(--pencil)}
+.flow div:last-child{border-right:0}
+.flow h3{font-size:22px;color:var(--pencil);margin-bottom:6px}
+.flow p{font-size:16px;color:#C5D2EC;line-height:1.5}
+@media (max-width:760px){.flow{grid-template-columns:1fr}.flow div{border-right:0;border-bottom:2px solid var(--pencil)}.flow div:last-child{border-bottom:0}}
+.plan{margin-top:56px}
+.plan h3{font-size:28px;color:var(--pencil);margin-bottom:6px}
+.plan>p{color:#C5D2EC;margin-bottom:22px;max-width:62ch}
+.plan .card h3{font-size:19px;color:var(--pencil)}
+.sm{font-size:13.5px;color:#9FB3D8;margin-top:22px;max-width:80ch}
+.sm a{color:#C5D2EC}
+
+/* checklist */
+.ck{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ck li{background:var(--white);border:2px solid var(--ink);border-radius:14px}
+.ck label{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;padding:14px 18px;cursor:pointer;font-size:17px;line-height:1.5}
+.ck input{appearance:none;-webkit-appearance:none;width:30px;height:30px;margin:0;border:2px solid var(--ink);border-radius:8px;background:var(--paper);display:grid;place-items:center;cursor:pointer}
+.ck input::after{content:"";width:16px;height:9px;border-left:4px solid var(--ink);border-bottom:4px solid var(--ink);transform:rotate(-45deg) translate(1px,-2px);opacity:0}
+.ck input:checked{background:var(--pencil)}
+.ck input:checked::after{opacity:1}
+.ck li:has(input:checked){background:#FFF8D6}
+.score{position:sticky;bottom:16px;margin-top:26px;background:var(--ink);color:var(--paper);border-radius:18px;padding:18px 22px;display:grid;grid-template-columns:auto 1fr;gap:6px 20px;align-items:center;box-shadow:5px 5px 0 var(--pencil)}
+.score strong{font-family:var(--display);font-size:34px;font-weight:800;color:var(--pencil);line-height:1}
+.meter{height:12px;border-radius:8px;background:#3B5078;overflow:hidden;grid-column:1/-1}
+.meter i{display:block;height:100%;width:0;background:var(--pencil);transition:width .35s}
+#ck-msg{grid-column:1/-1;font-size:16px;line-height:1.5}
+
+/* CTA e fontes */
+.cta{background:var(--pencil);border-block:2px solid var(--ink);padding:72px 0}
+.cta .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center}
+.cta h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+.cta p{font-size:19px;margin-top:12px;max-width:52ch}
+.cta .btn{background:var(--ink);color:var(--pencil);box-shadow:4px 4px 0 var(--red)}
+.cta .btn:hover{color:var(--pencil);box-shadow:2px 2px 0 var(--red)}
+@media (max-width:820px){.cta .wrap{grid-template-columns:1fr}}
+.srcs{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 40px}
+.srcs h3{font-size:19px;margin-bottom:8px}
+.srcs ul{margin:0;padding-left:20px;display:grid;gap:5px;font-size:15px;line-height:1.45}
+@media (max-width:760px){.srcs{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#C5D2EC;padding:34px 0;font-size:14.5px;line-height:1.55}
+footer b{color:var(--pencil)}
+</style>
+</head>
+<body>
+
+<header class="nav" id="topo">
+  <div class="nav-in">
+    <a class="brand" href="#topo" aria-label="Radar Matrícula 2027, voltar ao topo"><i></i><span>Radar Matrícula 2027</span></a>
+    <nav class="tabs" aria-label="Capítulos da página">
+      <a data-nav href="#historia">História</a>
+      <a data-nav href="#cenario">Cenário</a>
+      <a data-nav href="#buscas">Buscas</a>
+      <a data-nav href="#conversas">Conversas</a>
+      <a data-nav href="#criterios">Critérios</a>
+      <a data-nav href="#buzz">Como a Buzz ajuda</a>
+      <a data-nav href="#checklist">Checklist</a>
+      <a data-nav href="#fontes">Fontes</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" aria-labelledby="t-hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Radar Matrícula 2027 · Educação básica privada</p>
+        <h1 id="t-hero">Antes de ligar para a sua escola, a família já fez a <span class="mark">lição de casa</span>.</h1>
+        <p class="sub">O que as famílias estão pesquisando, comentando e valorizando para escolher a escola em 2027, e como a escuta de dados ajuda a escola a ser encontrada, entendida e escolhida.</p>
+        <div class="chips">
+          <span class="chip">Dezembro de 2026</span>
+          <span class="chip">Fontes públicas citadas</span>
+          <span class="chip">Leitura de cerca de 8 min</span>
+        </div>
+        <div class="btns">
+          <a class="btn" href="#historia">Começar pela história</a>
+          <a class="btn alt" href="#checklist">Ir direto ao checklist</a>
+        </div>
+      </div>
+      <div class="chat" aria-hidden="true">
+        <div class="bub b1">Tem vaga para 2027?<small>Pergunta que chega por direct</small></div>
+        <div class="bub b2">Qual é a nota no Google?<small>Pergunta que a família faz sozinha</small></div>
+        <div class="bub b3">Como a escola lida com celular e IA?</div>
+        <div class="bub b4">E o reajuste, vai ser quanto?</div>
+      </div>
+    </div>
+
+    <div class="heronums">
+      <div class="num"><b>−2,3%</b><span>de matrículas na educação básica em 2025, a maior queda em quase duas décadas</span></div>
+      <div class="num"><b>+0,6%</b><span>de matrículas na rede privada no mesmo período, contra queda na pública</span></div>
+      <div class="num"><b>&gt;80%</b><span>das escolas privadas pesquisadas pretendem reajustar de 7% a 11% em 2027</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUMO -->
+<section class="sum" aria-labelledby="t-sum">
+  <div class="wrap">
+    <h2 id="t-sum">Em 1 minuto</h2>
+    <ol>
+      <li><a href="#historia">A decisão começa online, antes do primeiro contato com a escola.</a></li>
+      <li><a href="#cenario">Há menos alunos na educação básica e a mensalidade sobe acima da inflação.</a></li>
+      <li><a href="#buscas">As dúvidas giram em torno de prazos, preço, direitos, avaliações e telas.</a></li>
+      <li><a href="#conversas">A conversa mistura custo, saúde, segurança, inclusão e tecnologia.</a></li>
+      <li><a href="#criterios">Segurança, localização e preço lideram; a comunicação vem logo atrás.</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 01 HISTÓRIA -->
+<section class="sec" id="historia" aria-labelledby="t-historia">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="chap">01</span>
+      <p class="eyebrow">A jornada da família</p>
+      <h2 id="t-historia">23h47. Um celular e uma decisão que a escola não viu acontecer.</h2>
+      <p class="lede">Imagine uma noite comum de dezembro, a poucas semanas do período de matrículas.</p>
+    </header>
+
+    <p class="note"><b>História ilustrativa.</b> Marina é uma personagem fictícia, construída a partir dos comportamentos descritos nas fontes desta página.</p>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="time">21h10</span>
+        <div class="step-body">
+          <p>Marina digita o bairro e a palavra “escola” no Google, com duas opções em mente.</p>
+          <div class="fact"><b>Dado.</b> Hoje as famílias pesquisam antes mesmo de entrar em contato com a escola: buscam no Google e comparam propostas em diferentes canais. <a href="https://www.melhorescola.com.br/blog/?p=2591">Melhor Escola</a></div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="time">21h35</span>
+        <div class="step-body">
+          <p>Abre as avaliações. Quer ler comentários recentes, não só ver a nota.</p>
+          <div class="fact"><b>Dado.</b> 96% dos brasileiros leem avaliações no Google antes de escolher loja ou serviço (Reclame Aqui, 1.591 pessoas, comércio e serviços em geral). Para escolas, o Quero Bolsa orienta olhar nota, quantidade e conteúdo dos comentários. <a href="https://viva.com.br/dinheiro/consumidor-brasileiro-le-avaliacoes-no-google-ao-escolher-loja-ou-servico.html">Reclame Aqui</a> · <a href="https://querobolsa.com.br/revista/avaliacao-de-escola-opinioes-de-pais">Quero Bolsa</a></div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="time">22h05</span>
+        <div class="step-body">
+          <p>Passa pelo Instagram: a escola responde? Mostra a rotina das crianças?</p>
+          <div class="fact"><b>Dado.</b> Muitos responsáveis pesquisam o perfil online do colégio antes de qualquer contato, e escolas com baixa atuação nas redes aparecem menos. <a href="https://www.melhorescola.com.br/blog/redes-sociais-para-escolas/">Melhor Escola</a></div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="time">22h30</span>
+        <div class="step-body">
+          <p>Manda o nome das finalistas para o grupo de famílias do bairro: “alguém conhece?”.</p>
+          <div class="fact"><b>Dado.</b> A internet ampliou o boca a boca, e a reputação da escola está ligada ao que as pessoas dizem dela. <a href="https://www.melhorescola.com.br/blog/?p=3719">Melhor Escola</a></div>
+        </div>
+      </li>
+      <li class="step">
+        <span class="time">23h47</span>
+        <div class="step-body">
+          <p>Fica com duas finalistas. Só na manhã seguinte agenda uma visita.</p>
+          <div class="fact"><b>Dado.</b> A visita serve para conferir proposta pedagógica, segurança, inclusão, rotina e comunicação, e anotar as respostas ajuda a comparar. <a href="https://querobolsa.com.br/revista/visita-a-escola-antes-da-matricula">Quero Bolsa</a></div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="take">
+      <span class="tag leitura">Nossa leitura</span>
+      <p>A escola que Marina descartou às 22h05 nunca soube que ela existiu. Sem escuta, essa perda é invisível: não vira ligação, não vira visita e não aparece no relatório de matrículas.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 CENÁRIO -->
+<section class="sec sky" id="cenario" aria-labelledby="t-cenario">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="chap">02</span>
+      <p class="eyebrow">O cenário</p>
+      <h2 id="t-cenario">Menos crianças, famílias mais criteriosas e mensalidades em alta.</h2>
+      <p class="lede">O Brasil perdeu mais de 1 milhão de matrículas na educação básica em 2025. O MEC atribui o recuo à queda da população em idade escolar e à melhora do fluxo dos estudantes.</p>
+    </header>
+
+    <div class="grid g3">
+      <div class="card stat">
+        <b>46,02 mi</b>
+        <p>de matrículas na educação básica em 2025, ante 47,09 milhões em 2024 (−2,3%).</p>
+        <span class="src">Censo Escolar 2025 (Inep/MEC) · <a href="https://jornaldebrasilia.com.br/noticias/brasil/brasil-registra-queda-de-1-milhao-de-alunos-na-educacao-basica-a-maior-em-duas-decadas/">Jornal de Brasília</a></span>
+      </div>
+      <div class="card stat">
+        <b>+0,6%</b>
+        <p>de crescimento na rede privada em 2025, enquanto as redes estaduais perderam 428 mil alunos.</p>
+        <span class="src">Censo Escolar 2025 · <a href="https://www.infomoney.com.br/?p=3227858">InfoMoney</a> · <a href="https://jornaldebrasilia.com.br/noticias/brasil/brasil-registra-queda-de-1-milhao-de-alunos-na-educacao-basica-a-maior-em-duas-decadas/">Jornal de Brasília</a></span>
+      </div>
+      <div class="card stat">
+        <b>−5,3%</b>
+        <p>de matrículas no ensino médio, o menor número em uma década. A queda foi puxada pelas escolas públicas.</p>
+        <span class="src">Censo Escolar 2025 · <a href="https://www.diariodepernambuco.com.br/amp/brasil/2026/02/11708589-brasil-tem-menor-n-de-alunos-em-ensino-medio-em-uma-decada-mas-cresce-na-educacao-integral.html">Diario de Pernambuco</a></span>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card">
+        <span class="tag">Dado</span>
+        <h3>Reajuste de 2027 acima da inflação</h3>
+        <p>Pesquisa da Meira Fernandes com 1,5 mil escolas privadas em oito estados (coleta de 11 de junho a 3 de agosto de 2026): mais de 80% pretendem reajustar entre 7% e 11%, o maior percentual pretendido dos últimos anos.</p>
+        <div class="scale" role="img" aria-label="Escala de 0 a 12 por cento. IPCA projetado para 2026: 5,03 por cento. Reajuste previsto por mais de 80 por cento das escolas: de 7 a 11 por cento.">
+          <div class="track"></div>
+          <div class="band" style="left:58.33%;width:33.34%"></div>
+          <div class="mk" style="left:41.92%"></div>
+          <span class="lbl l-ipca" style="left:41.92%">IPCA projetado 2026<b>5,03%</b></span>
+          <span class="lbl l-band" style="left:75%">Reajuste previsto<b>7% a 11%</b></span>
+        </div>
+        <div class="ends"><span>0%</span><span>12%</span></div>
+        <div class="reasons" aria-label="Motivos citados para o reajuste">
+          <span>Folha salarial</span><span>Inclusão</span><span>Tecnologia</span><span>Segurança digital (ECA Digital)</span><span>Rotatividade de equipe</span>
+        </div>
+        <span class="src">Meira Fernandes via <a href="https://www.pebsp.com/escolas-particulares-preveem-reajuste-de-ate-11-nas-mensalidades-em-2027/">PEBSP</a>. IPCA conforme Boletim Focus citado na pesquisa.</span>
+      </div>
+
+      <div class="card">
+        <span class="tag">Dado</span>
+        <h3>Inadimplência e inclusão pesam no caixa</h3>
+        <p>Proporção de escolas com atrasos entre 2% e 5% da carteira de mensalidades no primeiro semestre:</p>
+        <div class="minibars" style="margin-top:14px">
+          <div class="mb"><span>2025</span><div class="bar"><i style="--w:77.65%"></i></div><output>46,59%</output></div>
+          <div class="mb"><span>2026</span><div class="bar"><i class="hl" style="--w:86.55%"></i></div><output>51,93%</output></div>
+        </div>
+        <p style="margin-top:16px"><b style="color:var(--ink)">35,9%</b> das escolas apontam a inclusão como o item que mais consumiu recursos, e <b style="color:var(--ink)">21,67%</b> projetam inadimplência acima de 6% entre 2026 e 2027.</p>
+        <span class="src">Meira Fernandes via <a href="https://www.pebsp.com/escolas-particulares-preveem-reajuste-de-ate-11-nas-mensalidades-em-2027/">PEBSP</a>. As barras partem de zero e vão até 60%.</span>
+      </div>
+    </div>
+
+    <div class="take">
+      <span class="tag leitura">Nossa leitura</span>
+      <p>Quando a mensalidade sobe acima da inflação, a família compara mais e perdoa menos. Veículos regionais já orientam os pais a negociar antes, com informação em mãos. A escola que explica o reajuste de forma clara antes da dúvida virar reclamação sai na frente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 BUSCAS -->
+<section class="sec" id="buscas" aria-labelledby="t-buscas">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="chap">03</span>
+      <p class="eyebrow">O que estão pesquisando</p>
+      <h2 id="t-buscas">Seis temas que concentram as dúvidas das famílias.</h2>
+      <p class="lede">Os temas abaixo dominam guias, manchetes e conteúdos de portais de educação nesta temporada de matrículas.</p>
+    </header>
+
+    <div class="banner">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#12233F" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.1"/></svg>
+      <p><b style="color:var(--ink)">Como ler esta seção.</b> São sinais de pauta, observados em conteúdo publicado, e não volume de busca medido. As perguntas são exemplos escritos por nós. Para medir volume real, cruze com Google Trends e com a escuta social da sua região.</p>
+    </div>
+
+    <div class="grid g3">
+      <article class="card">
+        <span class="n">TEMA 1</span>
+        <h3 class="q">“Quando abre a matrícula e o que eu preciso levar?”</h3>
+        <p class="why"><b>Por que importa.</b> Portais publicam guias de matrícula e rematrícula 2027 por estado, e os calendários variam. Uma página clara com datas e documentos reduz atrito.</p>
+        <span class="src"><a href="https://querobolsa.com.br/revista/matricula-escolar-2027">Quero Bolsa</a></span>
+      </article>
+      <article class="card">
+        <span class="n">TEMA 2</span>
+        <h3 class="q">“Dá para conseguir bolsa ou desconto?”</h3>
+        <p class="why"><b>Por que importa.</b> Há conteúdo específico sobre como conseguir bolsa de estudo para o fundamental em 2027, com orientação de checar critérios, vagas e prazos.</p>
+        <span class="src"><a href="https://www.educamaisbrasil.com.br/educacao/escolas/matricula-2027-como-conseguir-bolsa-de-estudo-para-o-ensino-fundamental">Educa Mais Brasil</a></span>
+      </article>
+      <article class="card">
+        <span class="n">TEMA 3</span>
+        <h3 class="q">“Quanto vai custar em 2027?”</h3>
+        <p class="why"><b>Por que importa.</b> Manchetes sobre reajuste de até 11% aparecem em vários estados, e as famílias são orientadas a planejar o orçamento e negociar com informação.</p>
+        <span class="src"><a href="https://www.band.com.br/educacao/escolas-particulares-de-curitiba-preveem-aumento-de-ate-11-em-2027">Band</a> · <a href="https://www.correio24horas.com.br/bahia/mensalidade-escolar-pode-subir-ate-11-em-2027-veja-o-que-fazer-antes-de-renovar-a-matricula-0926">Correio</a></span>
+      </article>
+      <article class="card">
+        <span class="n">TEMA 4</span>
+        <h3 class="q">“A escola pode exigir isso na matrícula?”</h3>
+        <p class="why"><b>Por que importa.</b> Matérias listam exigências que podem contrariar a lei, como cobrar taxa extra por medidas de inclusão. Transparência nas regras protege a reputação.</p>
+        <span class="src"><a href="https://www.correio24horas.com.br/bahia/matricula-escolar-veja-cinco-exigencias-ilegais-que-podem-barrar-alunos-em-escolas-particulares-1026">Correio</a></span>
+      </article>
+      <article class="card">
+        <span class="n">TEMA 5</span>
+        <h3 class="q">“Como saber se essa escola é boa de verdade?”</h3>
+        <p class="why"><b>Por que importa.</b> Guias ensinam a ler avaliações de pais, olhar recência e quantidade de comentários e a fazer visita com checklist.</p>
+        <span class="src"><a href="https://querobolsa.com.br/revista/avaliacao-de-escola-opinioes-de-pais">Quero Bolsa</a></span>
+      </article>
+      <article class="card">
+        <span class="n">TEMA 6</span>
+        <h3 class="q">“E o celular, as telas e a inteligência artificial?”</h3>
+        <p class="why"><b>Por que importa.</b> A lei 15.100/2025 restringiu o celular nas escolas, e o debate sobre telas, saúde mental e IA já está na pauta de 80% das escolas.</p>
+        <span class="src"><a href="https://forbes.com.br/forbes-saude/2026/08/impacto-das-telas-na-saude-mental-ja-e-debatido-em-80-das-escolas/">Forbes (TIC Educação 2025)</a></span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 04 CONVERSAS -->
+<section class="sec sky" id="conversas" aria-labelledby="t-conversas">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="chap">04</span>
+      <p class="eyebrow">O que estão falando</p>
+      <h2 id="t-conversas">A conversa vai muito além da matrícula.</h2>
+      <p class="lede">Nas redes, o assunto escola se mistura com custo de vida, saúde, rotina e segurança. Quem escuta só “matrícula” enxerga uma fração do que pesa na decisão.</p>
+    </header>
+
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag">Estudo Buzzmonitor</span>
+        <h3>Volta às aulas nas redes, em 2026</h3>
+        <p style="margin-bottom:16px">Mais de 4.600 publicações no Facebook, X, Instagram, Reddit, Threads e fóruns, entre 20 de junho e 20 de julho. Assuntos em ordem de volume:</p>
+        <ol class="rank">
+          <li><span><b>Cursos, matrículas e bolsas.</b> Liderou a conversa, puxado por abertura de matrículas, início do segundo semestre e cursos gratuitos, técnicos e a distância.</span></li>
+          <li><span><b>Marketplaces.</b> Shein, Shopee e Mercado Livre nas listas de material escolar.</span></li>
+          <li><span><b>Saúde e bem-estar.</b> Readaptação de rotina, sono, alimentação e desenvolvimento infantil.</span></li>
+          <li><span><b>Saúde visual e bucal.</b> Check-ups e prevenção.</span></li>
+          <li><span><b>Educação financeira.</b> Planejamento, crédito e formas de pagamento para o custo da volta às aulas.</span></li>
+          <li><span><b>Material escolar e papelaria.</b> Listas, kits e promoções.</span></li>
+        </ol>
+        <span class="src">Buzzmonitor via <a href="https://mercadoeconsumo.com.br/29/07/2026/ecommerce/volta-as-aulas-shein-shopee-e-mercado-livre-lideram-as-conversas-nas-redes-sociais/">Mercado &amp; Consumo</a>. A matéria não divulga percentuais por tema.</span>
+      </div>
+
+      <div class="card">
+        <span class="tag">Dado</span>
+        <h3>Temas que as famílias levam para a escola</h3>
+        <div class="kv" style="margin-top:14px">
+          <div><strong>80%</strong><span>das escolas já debatem o impacto das telas na saúde mental dos estudantes. <a href="https://www.opovo.com.br/noticias/brasil/2026/08/04/impacto-das-telas-na-saude-mental-ja-e-debatido-em-80-das-escolas.html">TIC Educação 2025</a></span></div>
+          <hr>
+          <div><strong>75%</strong><span>dos gestores se reuniram com famílias para tratar de tecnologia em 2025, ante 60% no ano anterior. <a href="https://www.opovo.com.br/noticias/brasil/2026/08/04/impacto-das-telas-na-saude-mental-ja-e-debatido-em-80-das-escolas.html">TIC Educação 2025</a></span></div>
+          <hr>
+          <div><strong>92%</strong><span>das escolas já adotam a lei que restringe o celular. Em reportagem do Paraná, 95% dos docentes dizem que a medida aumenta o foco. <a href="https://agenciabrasil.ebc.com.br/educacao/noticia/2026-06/lei-que-restringe-uso-de-celulares-ja-e-adotada-por-92-das-escolas">Agência Brasil</a> · <a href="https://www.band.com.br/nacional/pr/restricao-a-celular-em-escola-aumenta-foco-diz-95-dos-docentes">Band</a></span></div>
+          <hr>
+          <div><strong>32%</strong><span>dos estudantes dizem ter recebido de professores alguma orientação sobre o uso de IA generativa em atividades escolares (dado do CGI.br citado em material do IP-USP). <a href="https://orientacaoaqueixaescolar.ip.usp.br/wp-content/uploads/sites/462/2026/04/Cap.14_-O-contexto-digital-na-Queixa-Escolar.pdf">IP-USP</a></span></div>
+          <hr>
+          <div><strong>35,9%</strong><span>das escolas dizem que a inclusão foi o item que mais consumiu recursos. <a href="https://www.pebsp.com/escolas-particulares-preveem-reajuste-de-ate-11-nas-mensalidades-em-2027/">Meira Fernandes</a></span></div>
+        </div>
+        <span class="src">O MEC faz uma ressalva: ainda não há evidência suficiente de que a lei do celular tenha melhorado desempenho ou saúde mental. <a href="https://canaltech.com.br/smartphone/celular-proibido-nas-escolas-funcionou-o-que-mudou-apos-1-ano/">Canaltech</a></span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <span class="tag">Dado</span>
+      <h3>As famílias passaram a cobrar mais do que um bom boletim</h3>
+      <p>Relatos de pais de uma escola bilíngue apontam que autonomia, pensamento crítico e convivência com outras culturas ganharam peso na escolha, ao lado dos resultados acadêmicos. <a href="https://exame.com/negocios/familias-escola-bom-boletim/">Exame</a></p>
+    </div>
+
+    <div class="take">
+      <span class="tag leitura">Nossa leitura</span>
+      <p>Cada tema desta página é uma pergunta que a família fará na visita ou no direct. A escola que já tem uma posição pública clara sobre celular, IA, inclusão e reajuste ganha tempo e confiança. A que improvisa a resposta cada vez que alguém pergunta, não.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 CRITÉRIOS -->
+<section class="sec" id="criterios" aria-labelledby="t-criterios">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="chap">05</span>
+      <p class="eyebrow">O que pesa na decisão</p>
+      <h2 id="t-criterios">Segurança, localização e preço formam o tripé. A comunicação vem logo atrás.</h2>
+      <p class="lede">Pesquisa do portal Melhor Escola (agosto de 2024) com centenas de pais de várias regiões. Os percentuais somam mais de 100% porque cada pessoa pôde indicar vários critérios.</p>
+    </header>
+
+    <div class="card">
+      <ul class="crit" aria-label="Critérios de escolha de escola, em percentual de pais que os citaram">
+        <li class="top"><span>Segurança</span><div class="bar"><i style="--w:97.4%"></i></div><output>58,4%</output></li>
+        <li class="top"><span>Localização</span><div class="bar"><i style="--w:94.3%"></i></div><output>56,6%</output></li>
+        <li class="top"><span>Custo da mensalidade</span><div class="bar"><i style="--w:89.8%"></i></div><output>53,9%</output></li>
+        <li><span>Metodologia de ensino</span><div class="bar"><i style="--w:85.2%"></i></div><output>51,1%</output></li>
+        <li><span>Infraestrutura</span><div class="bar"><i style="--w:81%"></i></div><output>48,6%</output></li>
+        <li><span>Plano pedagógico</span><div class="bar"><i style="--w:81%"></i></div><output>48,6%</output></li>
+        <li><span>Proximidade da escola</span><div class="bar"><i style="--w:77.9%"></i></div><output>46,7%</output></li>
+        <li><span>Comunicação com os pais</span><div class="bar"><i style="--w:65.3%"></i></div><output>39,2%</output></li>
+        <li><span>Sistema de ensino</span><div class="bar"><i style="--w:61.1%"></i></div><output>36,7%</output></li>
+        <li><span>Corpo docente</span><div class="bar"><i style="--w:54.2%"></i></div><output>32,5%</output></li>
+        <li><span>Atividades extracurriculares</span><div class="bar"><i style="--w:33.2%"></i></div><output>19,9%</output></li>
+        <li><span>Turno</span><div class="bar"><i style="--w:32.3%"></i></div><output>19,4%</output></li>
+        <li><span>Quantidade de alunos</span><div class="bar"><i style="--w:29.8%"></i></div><output>17,9%</output></li>
+      </ul>
+      <span class="src">Melhor Escola, agosto de 2024. <a href="https://www.melhorescola.com.br/artigos/como-escolher-uma-escola-de-educacao-infantil">Fonte</a>. As barras partem de zero e vão até 60%. O texto da fonte não informa o número exato de respondentes.</span>
+    </div>
+
+    <div class="grid g3" style="margin-top:22px">
+      <div class="card"><span class="tag">Dado</span><h3>Relação conta</h3><p>Em levantamento da consultoria Escolas Exponenciais (2019), 41% dos pais apontaram o relacionamento próximo com a escola como fator de decisão.</p><span class="src"><a href="https://istoedinheiro.com.br/familias-querem-estar-proximas-da-escola-revela-pesquisa">IstoÉ Dinheiro</a>, dado de 2019</span></div>
+      <div class="card"><span class="tag">Dado</span><h3>Volume de avaliações importa</h3><p>Um estudo do Melhor Escola indica mais matrículas em escolas com mais avaliações. A nota alta com poucos comentários traz menos evidência.</p><span class="src"><a href="https://www.melhorescola.com.br/blog/?p=3719">Melhor Escola</a> · <a href="https://querobolsa.com.br/revista/avaliacao-de-escola-opinioes-de-pais">Quero Bolsa</a></span></div>
+      <div class="card"><span class="tag">Dado</span><h3>Tempo integral avança</h3><p>No ensino médio da rede pública, o tempo integral já representa 26,8% das matrículas. Na rede privada, cerca de 11%.</p><span class="src"><a href="https://www.metropoles.com/brasil/censo-escolar-ensino-medio-matriculas">Metrópoles (Censo 2025)</a></span></div>
+    </div>
+
+    <h3 style="font-size:28px;margin:56px 0 8px">Do critério ao sinal que dá para escutar</h3>
+    <p class="prose" style="color:var(--ink-2);margin-bottom:22px">Sugestão de termos para iniciar o monitoramento. Ajuste com o vocabulário da sua região.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Critério</th><th>Palavras e situações para acompanhar</th><th>Ação possível</th></tr></thead>
+        <tbody>
+          <tr><td>Segurança</td><td>portaria, bullying, saída dos alunos, protocolos, ECA Digital</td><td>Publicar como a escola cuida disso, com exemplos reais</td></tr>
+          <tr><td>Localização e rotina</td><td>trânsito, transporte, turno, horário de entrada</td><td>Explicar logística de chegada e saída na página de matrícula</td></tr>
+          <tr><td>Preço</td><td>reajuste, desconto, boleto, taxa, material</td><td>Comunicar o reajuste com motivos antes da rematrícula</td></tr>
+          <tr><td>Proposta pedagógica</td><td>método, bilíngue, projeto, tecnologia, IA, celular</td><td>Ter posição pública sobre telas e IA em linguagem simples</td></tr>
+          <tr><td>Comunicação</td><td>“ninguém responde”, retorno, app, agenda, recado</td><td>Definir meta de tempo de resposta e acompanhar</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 06 BUZZ -->
+<section class="sec dark" id="buzz" aria-labelledby="t-buzz">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="chap">06</span>
+      <p class="eyebrow" style="color:var(--pencil)">Como a Buzzmonitor ajuda</p>
+      <h2 id="t-buzz">Escutar o que as famílias dizem e transformar isso em ação.</h2>
+      <p class="lede">A Buzzmonitor é uma plataforma de social listening com inteligência artificial, monitoramento de marca e atendimento multicanal. Veja onde ela entra na matrícula 2027.</p>
+    </header>
+
+    <div class="grid g3">
+      <div class="card">
+        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#12233F" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></div>
+        <h3>Escutar as conversas</h3>
+        <p>Acompanhe o que se fala da sua escola, da sua região e dos temas que preocupam as famílias, com menções e termos reunidos em um só lugar.</p>
+      </div>
+      <div class="card">
+        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#12233F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Comparar com concorrentes</h3>
+        <p>Veja como a sua marca aparece ao lado das escolas que disputam as mesmas famílias e onde está a vantagem.</p>
+      </div>
+      <div class="card">
+        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#12233F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg></div>
+        <h3>Descobrir tendências</h3>
+        <p>Identifique quais assuntos sobem antes da temporada, como reajuste, inclusão, celular e IA, e prepare respostas com antecedência.</p>
+      </div>
+      <div class="card">
+        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#12233F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3"/></svg></div>
+        <h3>Relatórios para a direção</h3>
+        <p>Relatórios prontos de social listening e painéis personalizáveis para levar dados, e não impressões, à reunião de matrícula.</p>
+      </div>
+      <div class="card">
+        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#12233F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7v5c0 5 3.8 8 9 9 5.2-1 9-4 9-9V7z"/></svg></div>
+        <h3>Cuidar da reputação</h3>
+        <p>Monitore a imagem da escola de forma contínua para perceber cedo um aumento de críticas e responder antes que ele vire crise.</p>
+      </div>
+      <div class="card">
+        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#12233F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+        <h3>Atender em vários canais</h3>
+        <p>Reúna mensagens e comentários das famílias para responder com agilidade e manter o mesmo padrão de atendimento.</p>
+      </div>
+    </div>
+
+    <div class="flow" role="list">
+      <div role="listitem"><h3>1. Escutar</h3><p>Reúna menções sobre a escola, os concorrentes e os temas da região.</p></div>
+      <div role="listitem"><h3>2. Entender</h3><p>Separe elogios e críticas recorrentes e veja o que muda de bairro para bairro.</p></div>
+      <div role="listitem"><h3>3. Agir</h3><p>Ajuste a comunicação, a página de matrícula e o atendimento com base no que as famílias dizem.</p></div>
+    </div>
+
+    <div class="plan">
+      <h3>Plano de 30 dias para a matrícula 2027</h3>
+      <p>Um roteiro enxuto para começar agora, com ou sem ferramenta.</p>
+      <div class="grid g4">
+        <div class="card"><h3>Semana 1</h3><p>Defina o que escutar: nome da escola, concorrentes, bairros e temas como segurança, reajuste, inclusão, celular e IA.</p></div>
+        <div class="card"><h3>Semana 2</h3><p>Leia a reputação: temas, sentimento e as 3 críticas e 3 elogios que mais se repetem.</p></div>
+        <div class="card"><h3>Semana 3</h3><p>Ajuste a comunicação: perguntas frequentes, respostas-padrão e a página de matrícula com datas, documentos e valores.</p></div>
+        <div class="card"><h3>Semana 4</h3><p>Meça e repita: compare com os concorrentes, defina metas e leve um relatório à direção.</p></div>
+      </div>
+      <p class="sm">Funcionalidades descritas conforme informações públicas da plataforma (<a href="https://www.capterra.com/p/219449/Buzzmonitor/">Capterra</a>, <a href="https://intercom.help/buzzmonitor-latam/es/articles/10774728-faq-monitorizacion-social-listening">central de ajuda</a> e <a href="https://www.cbinsights.com/company/buzzmonitor-1">CB Insights</a>). Disponibilidade e escopo dependem do plano contratado.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 CHECKLIST -->
+<section class="sec" id="checklist" aria-labelledby="t-checklist">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="chap">07</span>
+      <p class="eyebrow">Para fazer agora</p>
+      <h2 id="t-checklist">Oito perguntas que a sua escola deveria saber responder hoje.</h2>
+      <p class="lede">Marque o que já é realidade na sua escola. Seu progresso fica salvo neste navegador.</p>
+    </header>
+
+    <ul class="ck">
+      <li><label for="c1"><input type="checkbox" id="c1"><span>Sei o que as famílias dizem da minha escola no Google e nas redes nos últimos 90 dias.</span></label></li>
+      <li><label for="c2"><input type="checkbox" id="c2"><span>Sei como a minha nota e a quantidade de avaliações se comparam às dos três concorrentes diretos.</span></label></li>
+      <li><label for="c3"><input type="checkbox" id="c3"><span>Tenho uma meta de tempo de resposta para mensagens e comentários e acompanho se ela é cumprida.</span></label></li>
+      <li><label for="c4"><input type="checkbox" id="c4"><span>A página de matrícula 2027 reúne datas, documentos, valores e canal de contato em um só lugar.</span></label></li>
+      <li><label for="c5"><input type="checkbox" id="c5"><span>Tenho uma posição pública pronta sobre celular, inteligência artificial, inclusão e segurança.</span></label></li>
+      <li><label for="c6"><input type="checkbox" id="c6"><span>Peço avaliações a famílias satisfeitas de forma contínua, e não só na época de matrícula.</span></label></li>
+      <li><label for="c7"><input type="checkbox" id="c7"><span>Sei explicar o reajuste de 2027 com transparência antes de a dúvida virar reclamação.</span></label></li>
+      <li><label for="c8"><input type="checkbox" id="c8"><span>Alguém acompanha as menções à escola toda semana e sabe quem age quando surge uma crítica.</span></label></li>
+    </ul>
+
+    <div class="score" role="group" aria-label="Seu progresso no checklist">
+      <strong id="ck-count">0 de 8</strong>
+      <span>itens já são realidade na sua escola</span>
+      <div class="meter" role="progressbar" aria-label="Itens marcados" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="ck-bar"><i id="ck-fill"></i></div>
+      <p id="ck-msg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" aria-labelledby="t-cta">
+  <div class="wrap">
+    <div>
+      <h2 id="t-cta">Quer ver essa leitura com os dados da sua escola?</h2>
+      <p>Conheça como a Buzzmonitor escuta famílias, compara concorrentes e organiza o atendimento para a temporada de matrículas.</p>
+    </div>
+    <div class="btns"><a class="btn" href="https://www.buzzmonitor.com.br">Conhecer a Buzzmonitor</a></div>
+  </div>
+</section>
+
+<!-- FONTES -->
+<section class="sec" id="fontes" aria-labelledby="t-fontes">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="chap">08</span>
+      <p class="eyebrow">Transparência</p>
+      <h2 id="t-fontes">Fontes e limites desta leitura.</h2>
+      <p class="lede">Dados de fontes públicas consultadas em 2 de dezembro de 2026. As pesquisas têm amostras, períodos e métodos diferentes e não são comparáveis entre si.</p>
+    </header>
+    <div class="srcs">
+      <div>
+        <h3>Mercado e Censo Escolar</h3>
+        <ul>
+          <li><a href="https://jornaldebrasilia.com.br/noticias/brasil/brasil-registra-queda-de-1-milhao-de-alunos-na-educacao-basica-a-maior-em-duas-decadas/">Jornal de Brasília: queda de 1 milhão de alunos</a></li>
+          <li><a href="https://www.infomoney.com.br/?p=3227858">InfoMoney: ensino médio no pior nível em 10 anos</a></li>
+          <li><a href="https://www.band.com.br/educacao/noticias/censo-registra-queda-de-1-milhao-de-matriculas-na-educacao-basica-202602261344">Band: Censo registra queda de matrículas</a></li>
+          <li><a href="https://www.metropoles.com/brasil/censo-escolar-ensino-medio-matriculas">Metrópoles: ensino médio e tempo integral</a></li>
+          <li><a href="https://www.pebsp.com/escolas-particulares-preveem-reajuste-de-ate-11-nas-mensalidades-em-2027/">PEBSP: pesquisa Meira Fernandes sobre reajuste 2027</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Critérios e comportamento das famílias</h3>
+        <ul>
+          <li><a href="https://www.melhorescola.com.br/artigos/como-escolher-uma-escola-de-educacao-infantil">Melhor Escola: critérios de escolha (ago/2024)</a></li>
+          <li><a href="https://www.melhorescola.com.br/blog/?p=2591">Melhor Escola: matrículas 2026, como se preparar</a></li>
+          <li><a href="https://www.melhorescola.com.br/blog/?p=3719">Melhor Escola: reputação e avaliações</a></li>
+          <li><a href="https://viva.com.br/dinheiro/consumidor-brasileiro-le-avaliacoes-no-google-ao-escolher-loja-ou-servico.html">Viva: Reclame Aqui, Decisão Local 2025</a></li>
+          <li><a href="https://istoedinheiro.com.br/familias-querem-estar-proximas-da-escola-revela-pesquisa">IstoÉ Dinheiro: pesquisa Escolas Exponenciais (2019)</a></li>
+          <li><a href="https://exame.com/negocios/familias-escola-bom-boletim/">Exame: o que famílias cobram além do boletim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Temas e conversas</h3>
+        <ul>
+          <li><a href="https://mercadoeconsumo.com.br/29/07/2026/ecommerce/volta-as-aulas-shein-shopee-e-mercado-livre-lideram-as-conversas-nas-redes-sociais/">Mercado &amp; Consumo: estudo Buzzmonitor, volta às aulas</a></li>
+          <li><a href="https://www.opovo.com.br/noticias/brasil/2026/08/04/impacto-das-telas-na-saude-mental-ja-e-debatido-em-80-das-escolas.html">O Povo: TIC Educação 2025 (Cetic.br)</a></li>
+          <li><a href="https://agenciabrasil.ebc.com.br/educacao/noticia/2026-06/lei-que-restringe-uso-de-celulares-ja-e-adotada-por-92-das-escolas">Agência Brasil: lei do celular adotada por 92% das escolas</a></li>
+          <li><a href="https://www.band.com.br/nacional/pr/restricao-a-celular-em-escola-aumenta-foco-diz-95-dos-docentes">Band: restrição ao celular e foco</a></li>
+          <li><a href="https://canaltech.com.br/smartphone/celular-proibido-nas-escolas-funcionou-o-que-mudou-apos-1-ano/">Canaltech: celular proibido, o que mudou</a></li>
+          <li><a href="https://orientacaoaqueixaescolar.ip.usp.br/wp-content/uploads/sites/462/2026/04/Cap.14_-O-contexto-digital-na-Queixa-Escolar.pdf">IP-USP: contexto digital na queixa escolar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Sinais de pauta e orientação às famílias</h3>
+        <ul>
+          <li><a href="https://querobolsa.com.br/revista/matricula-escolar-2027">Quero Bolsa: matrícula escolar 2027</a></li>
+          <li><a href="https://querobolsa.com.br/revista/avaliacao-de-escola-opinioes-de-pais">Quero Bolsa: como usar avaliações de pais</a></li>
+          <li><a href="https://querobolsa.com.br/revista/visita-a-escola-antes-da-matricula">Quero Bolsa: visita à escola</a></li>
+          <li><a href="https://www.educamaisbrasil.com.br/educacao/escolas/matricula-2027-como-conseguir-bolsa-de-estudo-para-o-ensino-fundamental">Educa Mais Brasil: bolsa de estudo 2027</a></li>
+          <li><a href="https://www.correio24horas.com.br/bahia/matricula-escolar-veja-cinco-exigencias-ilegais-que-podem-barrar-alunos-em-escolas-particulares-1026">Correio: exigências ilegais na matrícula</a></li>
+          <li><a href="https://www.correio24horas.com.br/bahia/mensalidade-escolar-pode-subir-ate-11-em-2027-veja-o-que-fazer-antes-de-renovar-a-matricula-0926">Correio: mensalidade pode subir até 11%</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Radar Matrícula 2027</b> · uma leitura da Buzzmonitor · dezembro de 2026.</p>
+    <p>Conteúdo informativo. Os números são de fontes públicas citadas, com metodologias distintas. Trechos marcados como “Nossa leitura” são interpretações editoriais, não dados medidos.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var links = [].slice.call(document.querySelectorAll('[data-nav]'));
+
+  function go(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if(!id || !document.getElementById(id)) return;
+    e.preventDefault();
+    go(id);
+    try{ history.replaceState(null, '', '#' + id); }catch(_){}
+  });
+  if(location.hash && location.hash.length > 1){
+    setTimeout(function(){ go(location.hash.slice(1)); }, 60);
+  }
+
+  // aba ativa conforme a rolagem
+  var secs = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+  function setActive(id){
+    links.forEach(function(a){
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('on', on);
+      if(on){
+        a.setAttribute('aria-current', 'true');
+        try{ var box = a.parentNode; box.scrollTo({left: a.offsetLeft - 24, behavior: reduce ? 'auto' : 'smooth'}); }catch(_){}
+      } else { a.removeAttribute('aria-current'); }
+    });
+  }
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting) setActive(en.target.id); });
+    }, {rootMargin: '-40% 0px -55% 0px'});
+    secs.forEach(function(s){ io.observe(s); });
+  }
+
+  // barra de progresso de leitura
+  var bar = document.getElementById('progress'), tick = false;
+  function prog(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+    bar.style.width = (p * 100) + '%';
+    tick = false;
+  }
+  window.addEventListener('scroll', function(){ if(!tick){ tick = true; requestAnimationFrame(prog); } }, {passive: true});
+  prog();
+
+  // checklist
+  var boxes = [].slice.call(document.querySelectorAll('.ck input'));
+  var count = document.getElementById('ck-count'), fill = document.getElementById('ck-fill'),
+      pb = document.getElementById('ck-bar'), msg = document.getElementById('ck-msg');
+  function msgFor(n){
+    if(n === 0) return 'Comece por qualquer item. Cada resposta mostra uma frente em que a escola pode ganhar visibilidade antes da matrícula.';
+    if(n <= 3) return 'Há bastante espaço para ganhar visibilidade. O primeiro passo costuma ser enxergar o que já se diz da escola.';
+    if(n <= 6) return 'Você já tem uma boa base. O próximo passo é acompanhar tudo de forma contínua e comparar com os concorrentes.';
+    return 'Ótima base. Agora vale transformar esse cuidado em rotina semanal, com metas e relatório para a direção.';
+  }
+  function render(){
+    var n = boxes.filter(function(b){ return b.checked; }).length;
+    count.textContent = n + ' de ' + boxes.length;
+    fill.style.width = (n / boxes.length * 100) + '%';
+    pb.setAttribute('aria-valuenow', n);
+    msg.textContent = msgFor(n);
+  }
+  try{
+    var saved = JSON.parse(localStorage.getItem('radar-matricula-2027') || '[]');
+    boxes.forEach(function(b, i){ b.checked = !!saved[i]; });
+  }catch(_){}
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){
+      try{ localStorage.setItem('radar-matricula-2027', JSON.stringify(boxes.map(function(x){ return x.checked; }))); }catch(_){}
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
